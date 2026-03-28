@@ -6,11 +6,19 @@ jobs:
   build:
     runs-on: ubuntu-latest
 
+    permissions:
+      security-events: write
+
     steps:
-    - uses: actions/checkout@v3
+    - uses: actions/checkout@v4
+
+    - name: Initialize CodeQL
+      uses: github/codeql-action/init@v2
+      with:
+        languages: javascript
 
     - name: Install dependencies
       run: npm install
 
-    - name: Run App
-      run: node app.js
+    - name: Analyze Code
+      uses: github/codeql-action/analyze@v2
