@@ -34,3 +34,8 @@ jobs:
       # Run App (optional)
       - name: Run App
         run: node app.js
+        
+      - name: Run ZAP Scan
+        uses: zaproxy/action-baseline@v0.7.0
+        with:
+          target: "http://example.com"
