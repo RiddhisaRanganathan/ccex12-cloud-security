@@ -11,30 +11,34 @@ jobs:
       security-events: write
 
     steps:
+      # Checkout
       - name: Checkout Code
         uses: actions/checkout@v4
 
+      # Node setup
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
           node-version: 18
 
+      # Install deps
       - name: Install dependencies
         run: npm install
 
       # SAST - CodeQL
       - name: Initialize CodeQL
-        uses: github/codeql-action/init@v3
+        uses: github/codeql-action/init@v4
         with:
           languages: javascript
 
       - name: Analyze Code
-        uses: github/codeql-action/analyze@v3
+        uses: github/codeql-action/analyze@v4
 
-      # Run App (optional)
+      # Run app
       - name: Run App
-        run: node app.js
-        
+        run: node app.js &
+
+      # DAST - ZAP
       - name: Run ZAP Scan
         uses: zaproxy/action-baseline@v0.7.0
         with:
