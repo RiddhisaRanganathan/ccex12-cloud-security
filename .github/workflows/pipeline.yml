@@ -25,6 +25,10 @@ jobs:
       - name: Install dependencies
         run: npm install
 
+      # ✅ Dependency Scanning (ADDED)
+      - name: Dependency Scan
+        run: npm audit --audit-level=high
+
       # SAST - CodeQL
       - name: Initialize CodeQL
         uses: github/codeql-action/init@v4
@@ -40,14 +44,14 @@ jobs:
           node app.js &
           sleep 5
 
-      # ✅ DAST - Nikto (FAST)
+      # ✅ DAST - Nikto
       - name: Install Nikto
         run: sudo apt-get update && sudo apt-get install -y nikto
 
       - name: Run Nikto Scan
         run: nikto -h http://localhost:3000
 
-      # ✅ Container Security (Trivy FS - NO DOCKER)
+      # ✅ Container Security - Trivy
       - name: Install Trivy
         run: |
           sudo apt-get install -y wget apt-transport-https gnupg lsb-release
