@@ -11,14 +11,17 @@ jobs:
       security-events: write
 
     steps:
+      # Checkout
       - name: Checkout Code
         uses: actions/checkout@v4
 
+      # Setup Node
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
           node-version: 18
 
+      # Install dependencies
       - name: Install dependencies
         run: npm install
 
@@ -31,5 +34,24 @@ jobs:
       - name: Analyze Code
         uses: github/codeql-action/analyze@v4
 
-      - name: Run App
-        run: node app.js
+      # Run app in background
+      - name: Start App
+        run: |
+          node app.js &
+          sleep 5
+
+      # DAST - ZAP (scan local app)
+      - name: Run ZAP Scan
+        uses: zaproxy/action-baseline@v0.7.0
+        with:
+          target: "http://localhost:3000"
+
+      # Build Docker image
+      - name: Build Docker Image
+        run: docker build -t myapp .
+
+      # Container Security - Trivy
+      - name: Scan Docker Image
+        uses: aquasecurity/trivy-action@master
+        with:
+          image-ref: myapp
