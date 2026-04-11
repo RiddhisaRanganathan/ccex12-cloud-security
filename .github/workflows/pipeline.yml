@@ -11,17 +11,14 @@ jobs:
       security-events: write
 
     steps:
-      # Checkout
       - name: Checkout Code
         uses: actions/checkout@v4
 
-      # Node setup
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
           node-version: 18
 
-      # Install deps
       - name: Install dependencies
         run: npm install
 
@@ -34,6 +31,5 @@ jobs:
       - name: Analyze Code
         uses: github/codeql-action/analyze@v4
 
-      # Run app
       - name: Run App
-        run: node app.js &
+        run: node app.js
